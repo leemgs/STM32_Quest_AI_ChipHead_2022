@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/repo-logo.svg" alt="STM32_Quest_AI_ChipHead_2022 logo" width="100%">
+</p>
+
 # STM32_Quest_AI_ChipHead_2022
 STM32_Quest_AI_ChipHead_2022
 
