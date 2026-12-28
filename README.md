@@ -3,7 +3,11 @@
 </p>
 
 # STM32_Quest_AI_ChipHead_2022
-STM32_Quest_AI_ChipHead_2022
+e4ds "STM32 Cube AI" 챌린지(2022, Quest 1~6)를 진행하면서 사용한 자료 모음입니다.
+B-L475E-IOT01A 보드와 STM32Cube.AI(X-CUBE-AI), FP-AI-SENSING1 V4.0.3 function pack을 이용해
+센서 데이터 수집 → Keras 모델 학습(HAR, ASC) → C 코드 생성 → 펌웨어 빌드/플래싱까지의 과정을 다룹니다.
+Quest 6 최종 제출물(데모 영상 링크, 모델, C 코드, 데이터셋, Python 스크립트)은
+`제출자료-Quest06-Chiphead-20221010.zip`에 들어 있습니다.
 
 
 # Getting Started
@@ -48,6 +52,46 @@ Quest5: Keras Model로 전처리/후처리 소스 코드 생성하기 (예제: h
 Quest3: 생성한 소스 코드로 펌웨어 이미지 생성 및   IoT 보드에 이미지 플래싱하기  
 --> 사용툴: IoT 보드 (B-L475E-IOT01A), STM32CubeIDE, STM32Programmer, STBLESensor Mobile App
 ```
+
+
+## 디렉토리 구조
+```
+.
+├── HAR/                     # Human Activity Recognition 학습 스크립트 (FP-AI-SENSING1 기반)
+│   ├── RunMe.py             #   학습 실행 스크립트
+│   ├── HARNN.py, PrepareDataset.py, preprocess.py, Utilities.py
+│   ├── CNN_HAR_KERAS.ipynb  #   Jupyter 노트북 버전
+│   ├── requirements.txt, readme.txt, workflow.png
+│   ├── datasets/            #   WISDM_ar_v1.1 데이터셋, ai_logged_data/ (보드 수집 로그)
+│   ├── Log_data/            #   IoT 보드(STBLESensor)로 수집한 센서 로그 (.csv)
+│   └── results/             #   학습 결과 예 (har_IGN.h5, 정확도/손실/혼동행렬 그래프, info.txt)
+├── Document/                # 참고 PDF(UM2524, X-CUBE-AI 등)와 ASC 관련 스크립트
+│                            #   (acoustic_scene_classification.py, FeatureExtractFromDataSet.py,
+│                            #    TrainAscFromFeatures.py, pkl_load.py, pkl_test.py)
+├── docker/                  # Dockerfile, entrypoint.sh, README.md
+├── en.fp-ai-sensing1/STM32CubeFunctionPack_SENSING1_V4.0.3/   # ST function pack (vendor)
+├── main.py                  # PyCharm 기본 샘플 스크립트
+├── 제출자료-Quest06-Chiphead-20221010.zip   # Quest 6 최종 제출물
+└── assets/repo-logo.svg
+```
+
+## 요구사항
+* B-L475E-IOT01A Discovery Kit, STBLESensor 모바일 앱
+* STM32CubeMX + X-CUBE-AI, STM32CubeIDE, STM32CubeProgrammer
+* Python 3 (Anaconda / PyCharm), 학습에 필요한 패키지는 `HAR/requirements.txt` 참조
+
+## 사용 방법 (HAR 예제)
+```bash
+cd HAR
+pip install -r requirements.txt
+python RunMe.py
+```
+* 자세한 옵션과 데이터셋 준비 방법은 `HAR/readme.txt`를 참고하세요.
+* 생성된 `.h5` 모델을 STM32CubeMX의 X-CUBE-AI로 불러와 C 코드(예: `har_ign.*`, `har_ign_data.*`)를 만든 뒤,
+  `en.fp-ai-sensing1/STM32CubeFunctionPack_SENSING1_V4.0.3/Projects/B-L475E-IOT01A/Applications/SENSING1`
+  프로젝트에 적용하여 STM32CubeIDE로 빌드하고 STM32CubeProgrammer로 보드에 플래싱합니다.
+* Docker 환경 사용법은 `docker/README.md`를 참고하세요.
+* 별도의 자동화된 테스트는 없습니다.
 
 
 ##  파일 포맷별 차이점 비교: .ckpt vs .pb vs .h5
